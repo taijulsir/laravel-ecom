@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class OrderItem extends Model
+{
+    protected $fillable = ['product_id', 'product_name', 'sku', 'unit_price_cents', 'quantity', 'line_total_cents'];
+
+    public $timestamps = false;
+
+    protected function casts(): array
+    {
+        return [
+            'unit_price_cents' => 'integer',
+            'quantity' => 'integer',
+            'line_total_cents' => 'integer',
+        ];
+    }
+
+    /** @return BelongsTo<Product, $this> */
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
+    }
+}

@@ -1,0 +1,6 @@
+.tools/
+.data/
+.DS_Store
+deploy
+scripts
+
